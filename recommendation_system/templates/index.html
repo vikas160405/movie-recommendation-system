@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Movie Recommendation</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:linear-gradient(135deg,#141E30,#243B55);
+color:white;
+}
+
+h1{
+margin-top:40px;
+}
+
+select{
+padding:10px;
+font-size:16px;
+border-radius:6px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+border:none;
+background:#00d4ff;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:white;
+}
+
+.results{
+margin-top:30px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>AI Movie Recommendation System</h1>
+
+<form method="POST">
+
+<select name="movie">
+
+{% for movie in movies %}
+<option value="{{movie}}" {% if movie == selected_movie %}selected{% endif %}>
+{{movie}}
+</option>
+{% endfor %}
+
+</select>
+
+<button type="submit">Recommend</button>
+
+</form>
+
+<div class="results">
+
+{% if recs %}
+
+<h3>Recommended Movies:</h3>
+
+<ul>
+
+{% for movie in recs %}
+<li>{{movie}}</li>
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
